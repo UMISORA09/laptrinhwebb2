@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Màn Hình Đăng Nhập</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { display: flex; justify-content: center; padding: 40px 20px; color: #333; }
+        .container { width: 100%; max-width: 800px; display: flex; flex-direction: column; gap: 40px; }
+        .box { border: 1px solid #333; padding: 15px; text-align: center; font-size: 14px; }
+        .nav a { text-decoration: none; color: #333; margin: 0 5px; }
+        .card { border: 1px solid #333; padding: 40px; margin: 0 auto; width: 100%; max-width: 450px; }
+        h2 { text-align: center; font-size: 18px; font-weight: normal; margin-bottom: 30px; }
+        .row { display: flex; align-items: center; margin-bottom: 20px; }
+        .row label { width: 100px; font-size: 14px; }
+        .row input { flex: 1; padding: 8px; border: 1px solid #666; outline: none; }
+        .row input:focus { border-color: #0d6efd; }
+        .check { margin: 0 0 30px 100px; display: flex; gap: 8px; font-size: 13px; }
+        .actions { display: flex; justify-content: flex-end; align-items: center; gap: 20px; }
+        .actions a { color: #5b9bd5; text-decoration: none; font-size: 13px; }
+        .btn { background: #0b5ed7; color: #fff; border: none; padding: 10px 20px; font-size: 14px; cursor: pointer; border-radius: 4px; }
+        #msg { margin-top: 20px; text-align: center; color: green; font-size: 14px; display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="box nav">
+            <a href="#">Home</a> | <b><a href="#">Đăng nhập</a></b> | <a href="#">Đăng ký</a>
+        </header>
+
+        <main>
+            <div class="card">
+                <h2>Màn hình đăng nhập</h2>
+                <form id="loginForm">
+                    <div class="row"><label>Username</label><input type="text" id="u" required></div>
+                    <div class="row"><label>Mật khẩu</label><input type="password" id="p" required></div>
+                    <div class="check"><input type="checkbox" id="rm"><label for="rm">Ghi nhớ đăng nhập</label></div>
+                    <div class="actions"><a href="#">Quên mật khẩu</a><button class="btn">Đăng nhập</button></div>
+                </form>
+                <div id="msg"></div>
+            </div>
+        </main>
+
+        <footer class="box">Lập trình web @01/2024</footer>
+    </div>
+
+    <script>
+        loginForm.onsubmit = e => {
+            e.preventDefault();
+            msg.style.display = 'block';
+            msg.textContent = `Đang xử lý đăng nhập cho: ${u.value}...`;
+            setTimeout(() => msg.textContent = 'Đăng nhập thành công!', 1500);
+        };
+    </script>
+
+</body>
+</html>
