@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Màn Hình Chi Tiết</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { display: flex; justify-content: center; padding: 40px 20px; color: #333; }
+        .container { width: 100%; max-width: 800px; display: flex; flex-direction: column; gap: 40px; }
+        
+        /* Header & Footer */
+        .box { border: 1px solid #333; padding: 15px; text-align: center; font-size: 14px; }
+        .nav a { text-decoration: none; color: #333; margin: 0 5px; }
+        
+        /* Main Content */
+        .card { 
+            border: 1px solid #333; 
+            padding: 40px 50px; 
+            margin: 0 auto; 
+            width: 100%; 
+            max-width: 450px; 
+        }
+        h2 { text-align: center; font-size: 18px; font-weight: normal; margin-bottom: 40px; }
+        
+        .info-row { 
+            display: flex; 
+            align-items: center; 
+            margin-bottom: 30px; 
+            font-size: 14px;
+        }
+        .info-row .label { 
+            width: 120px; /* Độ rộng cố định cho nhãn để các giá trị thẳng hàng */
+        }
+        .info-row .value { 
+            flex: 1; 
+            font-weight: normal;
+        }
+
+        /* Nút Chỉnh sửa */
+        .actions { 
+            display: flex; 
+            justify-content: flex-end; /* Đẩy nút sang phải */
+            margin-top: 10px; 
+        }
+        .btn { 
+            background: #0b5ed7; 
+            color: #fff; 
+            border: none; 
+            padding: 10px 20px; 
+            font-size: 14px; 
+            cursor: pointer; 
+            border-radius: 4px; 
+        }
+        .btn:hover { background-color: #0a58ca; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="box nav">
+            <a href="#">Home</a> | <b><a href="#">Đăng xuất</a></b>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <div class="card">
+                <h2>Màn hình chi tiết</h2>
+                
+                <div class="info-row">
+                    <span class="label">Username</span>
+                    <span class="value">test1</span>
+                </div>
+                
+                <div class="info-row">
+                    <span class="label">Email</span>
+                    <span class="value">test1@gmail.com</span>
+                </div>
+                
+                <div class="actions">
+                    <button class="btn" onclick="alert('Chuyển sang trang Cập nhật!')">Chỉnh sửa</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="box">Lập trình web @01/2024</footer>
+    </div>
+
+</body>
+</html>
